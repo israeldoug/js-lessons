@@ -323,7 +323,7 @@ if(v===0){
  const dots=`<div class="dots">${SP.map((_,i)=>`<button data-dot="${i}" class="${i===p?'on':i<=l.read?'seen':''}" aria-label="Step ${i+1}" ${i<=l.read?'':'disabled'}></button>`).join('')}</div>`;
  const back=cur>0&&!(rev&&l.done)?`<button class="prev" data-act="prevl">Previous lesson</button>`:'';
  const rb=rev?(last?'':`<button class="btn" data-act="rnext">Next card${I('arr')}</button>`)+(l.done?`<button class="btn${last?'':' s'}" data-act="rsum">Back to summary</button>`:last?`<button class="btn" data-act="rcont">Continue${I('arr')}</button>`:''):'';
- if(st.k==='r')return top+dots+`<div class="card chunk"><div class="meta">Recap: ${st.t}</div><h2>What to remember</h2><ul class="recap">${st.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="nowtry"><small>Practice idea for the Try It step</small>${cap1(st.n.replace(/^Now try it:\s*/,''))}</div>${rev?rb:`<button class="btn" data-act="next">Continue${I('arr')}</button>`}${back}</div>`;
+ if(st.k==='r')return top+dots+`<div class="card chunk"><div class="meta">Recap: ${st.t}</div><h2>What to remember</h2><ul class="recap">${st.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="nowtry"><small>Try next</small>${cap1(st.n.replace(/^Now try it:\s*/,''))}</div>${rev?rb:`<button class="btn" data-act="next">Continue${I('arr')}</button>`}${back}</div>`;
  const c=st.c,lines=c.c.split('\n').length,dw=5000+Math.max(0,lines-3)*2000,shown=!c.pr||!fresh||REV===key,ready=Date.now()-cardT>=dw;
  const pred=c.pr?`<div class="pred"><b>Predict</b>${c.pr.q}${shown?`<br><strong>Answer: ${esc(c.pr.a)}</strong>`:''}</div>`:'';
  let main;
