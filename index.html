@@ -254,7 +254,7 @@ rc:[{q:'Which method takes the last item out of an array?',o:['push','pop','map'
 
 const LESSONS=[L1,L2,L3,L4,L5];
 const PATH=['Variables & Data Types','Functions','Conditionals','Loops','Arrays & Objects'];
-const ST=['Read','Try It','Quiz','Done'];
+const ST=['Lesson','Try It','Quiz','Done'];
 const BADGES=[{n:'First lesson done',d:'Finish Variables & Data Types',ok:()=>S.lessons[0].done},{n:'3-day streak',d:'Learn on three days in a row',ok:()=>S.streak>=3},{n:'5 lessons complete',d:'Finish all five lessons',ok:()=>doneN()>=5}];
 const newL=()=>({read:0,pos:0,tried:false,q:[false,false,false,false],rc:0,done:false});
 const fresh=()=>({xp:0,streak:0,hearts:5,day:'',lessons:LESSONS.map(newL)});
@@ -295,7 +295,7 @@ if(!inL&&tab==='home')requestAnimationFrame(()=>requestAnimationFrame(()=>{const
 }
 function pathList(){return `<ul class="path">${PATH.map((n,i)=>{
   const built=i<LESSONS.length,open=unlocked(i),dn=open&&S.lessons[i].done;
-  const sub=!built?'Coming soon':!open?'Unlocks after '+PATH[i-1]:dn?'Complete':(S.lessons[i].read||S.lessons[i].tried||S.lessons[i].rc)?'In progress · next: '+stageLabel(i):'Read, Try It, Quiz, Done';
+  const sub=!built?'Coming soon':!open?'Unlocks after '+PATH[i-1]:dn?'Complete':(S.lessons[i].read||S.lessons[i].tried||S.lessons[i].rc)?'In progress · next: '+stageLabel(i):'Lesson, Try It, Quiz, Done';
   const body=`<span class="n">${!open?I('lock'):dn?I('check'):i+1}</span><div><b>${n}</b><small>${sub}</small></div>`;
   return `<li class="${!open?'lock':dn?'ok':''}">${open?`<button class="pb" data-open="${i}">${body}</button>`:body}</li>`}).join('')}</ul>`}
 function home(){const C=2*Math.PI*44,to=C*(1-(S.xp%100)/100),n=nextIdx(),L=n>=0?LESSONS[n]:null,l=n>=0?S.lessons[n]:null;
@@ -339,7 +339,7 @@ if(v===1)return top+`<div class="card chunk"><div class="meta">Try It · +20 XP<
 <div class="outl">Output</div><div class="out" id="out" aria-live="polite"><span class="m">Press Run to see the result.</span></div><div class="hint" id="hint" aria-live="polite"></div>
 <button class="btn" id="go" data-act="toq" ${l.tried?'':'disabled'}>${l.tried?(s>2?'Continue':'Continue to quiz'):L.tg?'Print the target line to unlock the quiz':'Run working code to unlock the quiz'}${I('arr')}</button>
 <div class="outl exl">Examples</div><p class="rn">Tap one to load it into the editor and see how JavaScript reports a mistake. This replaces the code you typed. Starter code puts the original back.</p>
-<div class="chips2">${Object.keys(L.ex).map(k=>`<button data-ex="${k}">${k==='Starter'?'Starter code':k}</button>`).join('')}</div><button class="prev" data-act="vs" data-to="0">Back to Read</button></div>`;
+<div class="chips2">${Object.keys(L.ex).map(k=>`<button data-ex="${k}">${k==='Starter'?'Starter code':k}</button>`).join('')}</div><button class="prev" data-act="vs" data-to="0">Back to Lesson</button></div>`;
 if(v===2){
  const bq=`<button class="prev" data-act="vs" data-to="1">Back to Try It</button>`;
  if(QS.pause)return top+`<div class="card chunk done"><div class="big">${I('check')}</div><h1>Quiz 1 complete</h1><p>Take a breath. Quiz 2 starts when you are ready.</p><button class="btn" data-act="quiz2">Start Quiz 2${I('arr')}</button>${bq}</div>`;
@@ -351,7 +351,7 @@ if(RC.length&&(l.rc<RC.length||QS.ok)){
  const ri=QS.ok?QS.qi:l.rc,R=RC[ri],W=QS.wrong,ok=QS.ok;
  return top+`<div class="card chunk"><div class="qh">Recall check ${ri+1} of ${RC.length} · no XP, needed to finish</div><h2>${R.q}</h2><div class="opts">${R.o.map((o,i)=>`<button class="opt ${W.includes(i)?'bad':''} ${ok&&i===R.a?'good':''}" data-rec="${i}" ${W.includes(i)||ok?'disabled':''}>${esc(o)}</button>`).join('')}</div>${ok?`<div class="fb g" aria-live="polite">Correct. ${R.w}</div><button class="btn" data-act="after">${ri===RC.length-1?'Finish check':'Next question'}${I('arr')}</button>`:QS.msg?`<div class="fb b" aria-live="polite">${QS.msg}</div>`:''}<button class="prev" data-act="vs" data-to="2">Back to Quiz</button></div>`;
 }
-return top+`<div class="card chunk done"><div class="big">${I('check')}</div><h1>Lesson complete</h1><p>You finished ${L.title}.</p><div class="sum"><div><span>Read cards (${L.cards.length} × 5)</span><b>${L.cards.length*5} XP</b></div><div><span>Try It</span><b>20 XP</b></div><div><span>Quizzes (10 first try · 5 on retry)</span><b>${l.q.filter(Boolean).length} of 4 answered</b></div><div><span>Finish bonus</span><b>10 XP</b></div></div><button class="btn" data-act="finish">${l.done?'Back to home':'Finish lesson'}</button>${l.done?`<button class="btn s" data-act="review">Review cards</button>`:''}</div>`;
+return top+`<div class="card chunk done"><div class="big">${I('check')}</div><h1>Lesson complete</h1><p>You finished ${L.title}.</p><div class="sum"><div><span>Lesson cards (${L.cards.length} × 5)</span><b>${L.cards.length*5} XP</b></div><div><span>Try It</span><b>20 XP</b></div><div><span>Quizzes (10 first try · 5 on retry)</span><b>${l.q.filter(Boolean).length} of 4 answered</b></div><div><span>Finish bonus</span><b>10 XP</b></div></div><button class="btn" data-act="finish">${l.done?'Back to home':'Finish lesson'}</button>${l.done?`<button class="btn s" data-act="review">Review cards</button>`:''}</div>`;
 }
 function fmt(v){if(typeof v==='string')return v;try{return typeof v==='object'&&v!==null?JSON.stringify(v):String(v)}catch(e){return String(v)}}
 function workerMain(){
